@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moon Landscape</title>
+  <meta name="description" content="Drive a rover across the Moon, meet twelve settlers and help them finish a space elevator. Made with Claude and Three.js." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://moon.lawrencenieves.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://moon.lawrencenieves.com/" />
+  <meta property="og:title" content="Moon Landscape" />
+  <meta property="og:description" content="Drive a rover across the Moon, meet twelve settlers and help them finish a space elevator." />
+  <meta property="og:image" content="https://moon.lawrencenieves.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A lunar rover parked below a tall orange and white tower, with Earth in a black sky" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="view" aria-label="Moon landscape"></canvas>
+  <div id="film" aria-hidden="true"></div>
+
+  <figure id="map">
+    <canvas id="chart" aria-label="Map showing your position"></canvas>
+    <figcaption>
+      <span id="grid"></span>
+      <span id="range"></span>
+    </figcaption>
+  </figure>
+
+  <dl id="readout">
+    <div><dt>Heading</dt><dd id="heading"></dd></div>
+    <div><dt>Elevation</dt><dd id="elevation"></dd></div>
+  </dl>
+
+  <section id="crew" aria-label="People met">
+    <h1>People met <b id="met"></b></h1>
+    <ul id="sites"></ul>
+    <button id="restart" hidden>Start over</button>
+  </section>
+
+  <p id="toast" role="status"></p>
+  <button id="prompt" hidden><kbd>E</kbd> <span id="action"></span></button>
+  <section id="talk" hidden>
+    <header><b id="who"></b> <span id="role"></span></header>
+    <p id="words" aria-live="polite"></p>
+    <footer><span id="count"></span> <span><kbd>E</kbd> <span id="more"></span></span></footer>
+  </section>
+
+  <button id="info-open" aria-haspopup="dialog"><span class="keys-only">Press <kbd>I</kbd> for info</span><span class="touch-only">Info</span></button>
+  <dialog id="info" aria-labelledby="info-title">
+    <h2 id="info-title">About this moon</h2>
+    <p class="lead">Vibe coded with Claude and Three.js, following a FutureSpaces workshop by Dré Labre on December&nbsp;11,&nbsp;2026.</p>
+    <ul>
+      <li>It runs entirely in your browser, using <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a> for the 3D and Vite to package it.</li>
+      <li>There are no 3D model files. The hills, craters, people, buildings and signs are all drawn by code when the page loads.</li>
+      <li>One grid of 591,361 height points shapes the ground, its shadows, where you can walk, and the map.</li>
+      <li>Who you have met is saved in this browser and is not sent anywhere.</li>
+    </ul>
+    <footer>
+      <span>Made by <a href="https://lawrencenieves.com" target="_blank" rel="noopener">Lawrence Nieves</a></span>
+      <button id="info-close" autofocus><span class="keys-only"><kbd>I</kbd> </span>Close</button>
+    </footer>
+  </dialog>
+
+  <p class="help keys">
+    <span><b>Click</b> to look around</span>
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk</span>
+    <span><kbd>Shift</kbd> run</span>
+    <span><kbd>Space</kbd> jump</span>
+    <span><kbd>E</kbd> talk or drive</span>
+    <span><kbd>M</kbd> big map</span>
+  </p>
+  <p class="help touch">Drag on the left to walk, on the right to look. Tap the map to enlarge it.</p>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+:root {
+  --paper: #f3ead0;
+  --ink: #43291f;
+  --type: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --edge: clamp(12px, 2.2vw, 28px);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font: 15px/1.35 var(--type);
+  user-select: none;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+#view.looking { cursor: crosshair; }
+
+/* The crosses etched on the glass of the Apollo cameras, plus a darker frame edge */
+#film {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M-9 0H9M0-9V9' stroke='%23000' stroke-opacity='.4' stroke-width='3'/%3E%3Cpath d='M-8 0H8M0-8V8' stroke='%23fff' stroke-opacity='.65'/%3E%3C/svg%3E%3C/svg%3E") 0 0 / 20% 33.3333%,
+    radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / .42));
+}
+
+#map {
+  position: fixed;
+  top: var(--edge);
+  right: var(--edge);
+  width: clamp(168px, 24vw, 280px);
+  margin: 0;
+  padding: 8px 8px 0;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+#map.big { z-index: 2; width: min(86vw, 84dvh); }
+
+#chart {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  outline: 1px solid var(--ink);
+}
+
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 6px 0 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+#grid { font-weight: 700; }
+
+#readout {
+  position: fixed;
+  left: var(--edge);
+  bottom: var(--edge);
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  text-shadow: 0 0 4px #000, 0 1px 2px #000;
+  pointer-events: none;
+}
+
+#readout dt { font-size: 14px; }
+#readout dd { margin: 0; min-width: 4.4em; font-size: 24px; font-variant-numeric: tabular-nums; }
+
+.help {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--edge) + 76px);
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--edge));
+  margin: 0;
+  padding: 10px 18px;
+  background: rgb(0 0 0 / .72);
+  pointer-events: none;
+  transition: opacity .6s;
+}
+
+.help.done { opacity: 0; }
+.help.touch { display: none; }
+
+.touch-only { display: none; }
+
+@media (pointer: coarse) {
+  .keys-only { display: none; }
+  .touch-only { display: inline; }
+  .help.keys { display: none; }
+  .help.touch { display: block; }
+}
+
+[hidden] { display: none !important; }
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible { outline: 2px solid #ff9a2e; outline-offset: 2px; }
+
+#crew {
+  position: fixed;
+  top: var(--edge);
+  left: var(--edge);
+  width: 206px;
+  text-shadow: 0 0 4px #000, 0 1px 2px #000;
+  pointer-events: none;
+}
+
+#crew h1 { margin: 0 0 6px; font-size: 18px; font-weight: 400; }
+#crew ul { margin: 0; padding: 0; list-style: none; }
+#crew li { display: flex; justify-content: space-between; align-items: center; padding: 1px 0; }
+#crew .dots { display: flex; gap: 5px; }
+#crew i { width: 10px; height: 10px; border: 1.5px solid #fff; border-radius: 50%; }
+#crew i.on { border-color: #ff9a2e; background: #ff9a2e; }
+
+#restart {
+  margin-top: 10px;
+  padding: 5px 12px;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: rgb(0 0 0 / .72);
+  pointer-events: auto;
+}
+
+#prompt, #toast {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  padding: 10px 18px;
+  border: 0;
+  background: rgb(0 0 0 / .72);
+  font-size: 18px;
+}
+
+#prompt { bottom: calc(var(--edge) + 76px); white-space: nowrap; }
+
+#toast {
+  top: 24%;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--edge));
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+
+#toast.on { opacity: 1; }
+
+#talk {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--edge) + 64px);
+  translate: -50% 0;
+  width: min(620px, calc(100vw - 2 * var(--edge)));
+  padding: 14px 20px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+#who { margin-right: 8px; font-size: 20px; }
+#words { min-height: 2.8em; margin: 6px 0 10px; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
+#talk footer { display: flex; justify-content: space-between; align-items: center; }
+
+#info-open {
+  position: fixed;
+  right: var(--edge);
+  bottom: var(--edge);
+  padding: 8px 12px;
+  border: 0;
+  background: rgb(0 0 0 / .72);
+}
+
+#info {
+  width: min(540px, calc(100vw - 2 * var(--edge)));
+  max-height: calc(100dvh - 2 * var(--edge));
+  padding: 22px 26px 18px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.45;
+  user-select: text;
+}
+
+#info::backdrop { background: rgb(0 0 0 / .6); }
+#info h2 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; }
+#info .lead { margin: 0 0 14px; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
+#info ul { margin: 0 0 18px; padding-left: 1.1em; }
+#info li { margin-bottom: 6px; text-wrap: pretty; }
+#info a { color: inherit; text-underline-offset: 3px; }
+#info footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+#info-close { padding: 7px 14px; border: 1px solid var(--ink); border-radius: 3px; background: none; }
+
+@media (max-width: 720px) {
+  #crew { width: auto; }
+  #crew ul { display: none; }
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  margin-right: 3px;
+  padding: 0 .4em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: inherit;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) { .help { transition: none; } }

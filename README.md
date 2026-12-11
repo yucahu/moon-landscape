@@ -31,8 +31,9 @@ npm run dev   # then open http://localhost:5175
 
 ## Publishing
 
-Set up to deploy on Vercel from the `main` branch, at `moon.lawrencenieves.com`. `vercel.json` holds the build
-settings. The site has no server, passwords or keys.
+Every push to `main` builds the site and publishes it to GitHub Pages (see `.github/workflows/pages.yml`).
+In the repository's Settings > Pages, the source must be "GitHub Actions" and the custom domain
+`moon.lawrencenieves.com`. The site has no server, passwords or keys.
 
 ## What is where
 
